@@ -14,6 +14,7 @@ A minimal ESPHome custom component for HLK-LD2410S millimeter wave radar sensor.
 - **UART Communication**: Simple serial communication interface
 - **ESPHome Integration**: Fully compatible with ESPHome 2025+ standards
 - **Low Memory Footprint**: Optimized for ESP32/ESP8266 devices
+- **Real-time Operation**: Designed for real-time applications, not optimized for low-power scenarios
 
 ## Hardware Requirements
 
@@ -21,6 +22,19 @@ A minimal ESPHome custom component for HLK-LD2410S millimeter wave radar sensor.
 - ESP32 or ESP8266 development board
 - UART connection (TX/RX pins)
 - 3.3V power supply
+
+## Power Consumption Note
+
+**Important**: This component is designed for real-time applications and is **not optimized for low-power scenarios**. The implementation focuses on:
+
+- **Continuous UART Communication**: The component actively polls UART data in the main loop
+- **Real-time Processing**: Immediate parsing and publishing of sensor data
+- **Always-on Operation**: No sleep modes or power-saving features implemented
+
+If you require low-power operation, consider:
+1. Using hardware sleep modes at the ESP level
+2. Implementing custom power management logic
+3. Exploring alternative components specifically designed for low-power applications
 
 ## Pin Connections
 
@@ -196,6 +210,8 @@ button:
       - delay: 100ms
       - uart.write: [0xFD, 0xFC, 0xFB, 0xFA, 0x02, 0x00, 0xFE, 0x00, 0x04, 0x03, 0x02, 0x01]
 ```
+
+**Note**: This configuration sets the reporting frequency to 2 seconds. This component is designed for real-time applications and is not optimized for low-power scenarios.
 
 ## Debugging
 
